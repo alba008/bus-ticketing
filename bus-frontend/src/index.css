@@ -1,0 +1,231 @@
+:root {
+  /* Corporate palette: soft blue + greys + white */
+  --color-primary: #115eab;         /* corporate blue */
+  --color-primary-dark: #0b447c;
+  --color-accent: #f59e0b;          /* subtle warm accent (optional) */
+
+  --color-bg: #f3f4f6;              /* light grey background */
+  --color-surface: #ffffff;         /* card / surface */
+  --color-border-subtle: #e5e7eb;
+  --color-text-main: #111827;
+  --color-text-muted: #6b7280;
+
+  --radius-card: 12px;
+  --shadow-card: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+}
+
+/* App shell */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top nav – now light corporate */
+.app-nav {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  padding: 0.85rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-nav__brand {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--color-primary-dark);
+}
+
+.app-nav__brand-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.app-nav__right {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Main content wrapper */
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1.5rem 2.5rem;
+}
+
+.app-main-inner {
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* Card now white, subtle shadow */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border-subtle);
+  padding: 1.75rem 1.75rem 1.6rem;
+}
+
+/* Titles */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Primary button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 10px 25px rgba(17, 94, 171, 0.28);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    filter 0.12s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(17, 94, 171, 0.38);
+}
+
+/* Routes list */
+.route-list {
+  margin-top: 1rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.route-item {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text-main);
+}
+
+.route-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+/* Layout for hero/search card split */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 800px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Search form */
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.search-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.search-form__field label {
+  font-weight: 500;
+}
+
+.search-input {
+  border-radius: 8px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: #ffffff;
+  color: var(--color-text-main);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px rgba(17, 94, 171, 0.2);
+  background-color: #ffffff;
+}
+
+.search-input[type="date"] {
+  color-scheme: light;
+}
+
+/* Search button alignment */
+.search-form__actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  margin-top: 0.1rem;
+}
+
+/* Right-hand side: popular routes */
+.card-subsection-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.card-subsection-caption {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.6rem;
+}
